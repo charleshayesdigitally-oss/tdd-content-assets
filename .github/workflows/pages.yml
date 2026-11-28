@@ -22,14 +22,8 @@ name: Deploy pages (HTML only)
 on:
   push:
     branches: [main]
-  # The render workflow commits PNG/MP4s with GITHUB_TOKEN, and a GITHUB_TOKEN push never
-  # triggers another workflow. Without this, a promo pack's images reach the repo but never
-  # Pages (found 2026-11-28: gallery 404s until a manual dispatch). Always builds, even after a
-  # failed render: redeploying current main is harmless, and a job-level skip could cancel a queued push deploy.
-  workflow_run:
-    workflows: ["Render posters + TikTok videos"]
-    types: [completed]
-    branches: [main]
+  # render-posters.yml dispatches this after it commits rendered media (a GITHUB_TOKEN
+  # push never triggers push workflows; workflow_run did not fire in the 2026-11-28 test).
   workflow_dispatch:
 
 permissions:
