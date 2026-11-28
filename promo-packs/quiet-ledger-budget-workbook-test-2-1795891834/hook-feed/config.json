@@ -1,0 +1,16 @@
+{
+  "style": "elegant",
+  "type": "hook",
+  "format": "feed",
+  "palette": {
+    "accent": "#7a9b7a",
+    "accent2": "#f0ebe0"
+  },
+  "content": {
+    "headline_lines": ["20 minutes.", "Every dollar."],
+    "headline_highlight": "Every dollar.",
+    "script": "On a Sunday.",
+    "sub": "Know where every dollar went this month.",
+    "cta": "Get the workbook"
+  }
+}

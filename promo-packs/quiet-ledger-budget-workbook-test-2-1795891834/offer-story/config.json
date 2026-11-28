@@ -1,0 +1,24 @@
+{
+  "style": "elegant",
+  "type": "offer",
+  "format": "story",
+  "palette": {
+    "accent": "#7a9b7a",
+    "accent2": "#f0ebe0"
+  },
+  "content": {
+    "headline_lines": ["Know where every", "dollar went."],
+    "headline_highlight": "dollar went.",
+    "script": "20 minutes.",
+    "section": "What you get",
+    "features": [
+      {"icon": "money", "label": "Monthly budget workbook"},
+      {"icon": "check", "label": "Printable format"},
+      {"icon": "home", "label": "For busy families"},
+      {"icon": "gear", "label": "20 minutes on a Sunday"}
+    ],
+    "now": "$27",
+    "cta": "Get the workbook",
+    "tagline": "A printable monthly budget workbook for busy families."
+  }
+}
