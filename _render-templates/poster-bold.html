@@ -136,16 +136,16 @@ async function main(){
  } else if(type==='features'){
    const lines=(p.headline_lines||[p.name||'']).map(l=>`<div class="l1">${hl(l,p.headline_highlight)}</div>`).join('');
    const scr=p.script?`<div class="script">${esc(p.script)}</div>`:'';
-   const feats=(p.features||[]).slice(0,6).map(f=>`<div class="card"><span class="ic"><svg viewBox="0 0 24 24">${ICONS[f.icon]||ICONS.check}</svg></span><div><div class="t">${esc(f.label)}</div>${f.desc?`<div class="d">${esc(f.desc)}</div>`:''}</div></div>`).join('');
+   const feats=(p.features||[]).slice(0,6).map(f=>`<div class="card"><span class="ic"><svg viewBox="0 0 24 24">${ICONS[f.icon]||ICONS.check}</svg></span><div><div class="t">${esc(typeof f==='string'?f:(f&&f.label)||'')}</div>${f.desc?`<div class="d">${esc(f.desc)}</div>`:''}</div></div>`).join('');
    mid=`<div class="head">${lines}${scr}</div><div class="sec"><span class="ln"></span><span>${esc(p.section||"What you'll learn")}</span><span class="ln r"></span></div><div class="cards">${feats}</div>${priceHTML}${ctaHTML}`;
  } else if(type==='beforeafter'){
-   const title=(p.headline_lines&&p.headline_lines[0])||p.headline||'Before &amp; After';
+   const title=(Array.isArray(p.headline_lines)&&p.headline_lines.length&&p.headline_lines.join(' '))||p.headline||'Before & After';
    const scr=p.script?`<div class="script">${esc(p.script)}</div>`:'';
    const bl=(p.before||[]).map(x=>`<div class="baitem"><span class="dot">&times;</span><span>${esc(x)}</span></div>`).join('');
    const al=(p.after||[]).map(x=>`<div class="baitem"><span class="dot">&#10003;</span><span>${esc(x)}</span></div>`).join('');
    mid=`<div class="head"><div class="l1">${esc(title)}</div>${scr}</div><div class="ba"><div class="bacol"><div class="bah">${esc(p.before_label||'Before')}</div>${bl}</div><div class="bacol after"><div class="bah aft">${esc(p.after_label||'After')}</div>${al}</div></div>${p.cta?ctaHTML:''}`;
  } else if(type==='steps'){
-   const title=(p.headline_lines&&p.headline_lines[0])||p.headline||'How it works';
+   const title=(Array.isArray(p.headline_lines)&&p.headline_lines.length&&p.headline_lines.join(' '))||p.headline||'How it works';
    const scr=p.script?`<div class="script">${esc(p.script)}</div>`:'';
    const st=(p.steps||[]).slice(0,4).map((s,i)=>{const lab=(typeof s==='string')?s:(s.label||''); const desc=(s&&s.desc)?`<div class="sd">${esc(s.desc)}</div>`:''; const n=(s&&s.n)||(i+1); return `<div class="step"><div class="n">${esc(n)}</div><div><div class="sl">${esc(lab)}</div>${desc}</div></div>`;}).join('');
    mid=`<div class="head"><div class="l1">${esc(title)}</div>${scr}</div><div class="steps">${st}</div>${priceHTML}${p.cta?ctaHTML:''}`;
@@ -159,7 +159,7 @@ async function main(){
    const heroOk=heroSrc?await loadImg(safeUrl(heroSrc)):false;
    const tag=p.hero_tag?`<span class="tag">${esc(p.hero_tag)}</span>`:'';
    const hero=(heroSrc&&heroOk)?`<div class="hero">${tag}<div class="frame"><div class="im" style="background-image:url('${safeUrl(heroSrc)}')"></div></div></div>`:'';
-   const feats=(p.features||[]).slice(0,4).map(f=>`<div class="card"><span class="ic"><svg viewBox="0 0 24 24">${ICONS[f.icon]||ICONS.check}</svg></span><span class="t">${esc(f.label)}</span></div>`).join('');
+   const feats=(p.features||[]).slice(0,4).map(f=>`<div class="card"><span class="ic"><svg viewBox="0 0 24 24">${ICONS[f.icon]||ICONS.check}</svg></span><span class="t">${esc(typeof f==='string'?f:(f&&f.label)||'')}</span></div>`).join('');
    const cards=feats?`<div class="sec"><span class="ln"></span><span>${esc(p.section||"What you'll build")}</span><span class="ln r"></span></div><div class="cards">${feats}</div>`:'';
    mid=`<div class="head">${lines}${scr}</div>${hero}${cards}${priceHTML}${ctaHTML}`;
  }

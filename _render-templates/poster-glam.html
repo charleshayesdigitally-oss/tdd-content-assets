@@ -204,10 +204,10 @@ async function main(){
  } else if(type==='features'){
    const lines=(p.headline_lines||[p.name||'']).map(l=>`<div class="head">${hl(l,p.headline_highlight)}</div>`).join('');
    const sec=`<div>${p.script?`<div class="kick">${esc(p.script)}</div>`:''}<div class="sectitle">${esc(p.section||"What's included")}</div></div>`;
-   const fr=(p.features||[]).slice(0,6).map((f,i)=>`<div class="frow"><div class="fnum">${String(i+1).padStart(2,'0')}</div><div><div class="ft">${esc(f.label||f)}</div>${f.desc?`<div class="fd">${esc(f.desc)}</div>`:''}</div></div>`).join('');
+   const fr=(p.features||[]).slice(0,6).map((f,i)=>`<div class="frow"><div class="fnum">${String(i+1).padStart(2,'0')}</div><div><div class="ft">${esc(typeof f==='string'?f:(f&&f.label)||'')}</div>${f.desc?`<div class="fd">${esc(f.desc)}</div>`:''}</div></div>`).join('');
    mid=`${sec}<div class="feats">${fr}</div>${priceHTML}${ctaHTML}`;
  } else if(type==='beforeafter'){
-   const title=(p.headline_lines&&p.headline_lines[0])||p.headline||'Before &amp; after';
+   const title=(Array.isArray(p.headline_lines)&&p.headline_lines.length&&p.headline_lines.join(' '))||p.headline||'Before & after';
    const bl=(p.before||[]).map(x=>`<div class="baitem"><span class="dot">&times;</span><span>${esc(x)}</span></div>`).join('');
    const al=(p.after||[]).map(x=>`<div class="baitem"><span class="dot">&#10003;</span><span>${esc(x)}</span></div>`).join('');
    mid=`<div class="head">${hl(title,p.headline_highlight)}</div><div class="ba"><div class="bacol"><div class="bah">${esc(p.before_label||'Before')}</div>${bl}</div><div class="bacol after"><div class="bah">${esc(p.after_label||'After')}</div>${al}</div></div>${p.cta?ctaHTML:''}`;
@@ -222,7 +222,7 @@ async function main(){
    const lines=(p.headline_lines||[p.name||'']).map(l=>`<div class="head">${hl(l,p.headline_highlight)}</div>`).join('');
    const scr=p.script?`<div class="scrl">${esc(p.script)}</div>`:'';
    const sub=p.sub?`<div class="sub">${esc(p.sub)}</div>`:'';
-   const chk=(p.features||[]).slice(0,3).map(f=>`<div class="crow">${CK}${esc(f.label||f)}</div>`).join('');
+   const chk=(p.features||[]).slice(0,3).map(f=>`<div class="crow">${CK}${esc(typeof f==='string'?f:(f&&f.label)||'')}</div>`).join('');
    mid=`<div class="off">${lines}${scr}${sub}<div class="checks">${chk}${priceHTML}${ctaHTML}</div></div>`;
  }
  root.innerHTML=`${ATMO}<div class="wrap">${brand?`<div class="brandrow">${esc(brand)}</div>`:''}<div class="core ${type==='offer'?'off':''}">${mid}</div>${footHTML}</div>`;
