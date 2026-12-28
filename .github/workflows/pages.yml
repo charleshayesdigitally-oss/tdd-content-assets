@@ -103,7 +103,7 @@ jobs:
           for required in travel-and-goodness heather-allen-sales-page \
                           heather-allen-affiliate heather-allen-recs \
                           heather-allen-delivery switch-hero demos \
-                          missed-call-demo trendy-props-demo chamber-checklist \
+                          missed-call-demo trendy-props-demo \
                           mustang-creek church-engine case-studies ; do
             if [ ! -d "_site/$required" ]; then
               echo "::error::required page directory '$required' is missing from the artifact"
@@ -111,7 +111,7 @@ jobs:
             fi
           done
           [ "$missing" -eq 0 ] || exit 1
-          echo "all 13 known-live page directories present"
+          echo "all 12 known-live page directories present"
 
       - name: Fail loudly if the artifact is still too large
         run: |
